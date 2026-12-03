@@ -88,7 +88,7 @@ const sub = (page) => page.evaluate(() => document.querySelector('.head .sub').t
   check((await sub(cold)) === 'Updated Card', `cold start offline shows the latest card ("${await sub(cold)}")`);
   check(ms < 1500, `cold start offline is instant (${ms} ms)`);
   const tabs = await cold.evaluate(() => [...document.querySelectorAll('.tab')].map((t) => t.textContent).join(' '));
-  check(tabs === 'Yards Lies Chips Grain Sand', `all tabs present offline (${tabs})`);
+  check(tabs === 'Yards Routine Lies Chips Sand Putt', `all tabs present offline (${tabs})`);
 
   await browser.close();
   fs.rmSync(dir, { recursive: true, force: true });

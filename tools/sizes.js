@@ -8,7 +8,7 @@ module.exports = {
     { name: '870x669-duo-inner',  w: 870, h: 669, duo: true },
     { name: '951x543-duo-inner',  w: 951, h: 543, duo: true }
   ],
-  // The seven tabs are this app's "pages".
-  TABS: ['yards', 'lies', 'chips', 'grain', 'sand'],
+  // The tabs are this app's "pages".
+  TABS: ['yards', 'routine', 'lies', 'chips', 'sand', 'putt'],
   BASE: 'http://localhost:8125'
 };
