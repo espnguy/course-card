@@ -148,6 +148,8 @@ const rec = (size, tab, rule, pass, detail) =>
       // ---- F: control sizes must be pixel-identical --------------------
       {
         const golden = path.join(__dirname, '..', 'shots', 'golden', `${s.name}__${tab}.png`);
+        // UPDATE_GOLDEN=1 rewrites the golden set after an intentional visual change.
+        if (process.env.UPDATE_GOLDEN && fs.existsSync(golden)) fs.writeFileSync(golden, await page.screenshot());
         if (fs.existsSync(golden)) {
           const shot = await page.screenshot();
           const same = Buffer.compare(shot, fs.readFileSync(golden)) === 0;

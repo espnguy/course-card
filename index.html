@@ -623,6 +623,66 @@
   }
 
   /* Rough lie cards */
+  /* Stance chart (Routine): club | step counts | top-down feet picture */
+  .stance-card {
+    background: #142b1d;
+    border: 1px solid #2d4d38;
+    border-top: 3px solid #c9a961;
+    border-radius: 6px;
+    padding: 12px;
+    margin-bottom: 8px;
+  }
+  .stance-how {
+    font-size: 11px;
+    color: #e8e0c8;
+    line-height: 1.4;
+    margin: 6px 0 8px;
+  }
+  .stance-how b { color: #c9a961; }
+  .stance-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 44px 136px;
+    gap: 8px;
+    align-items: center;
+    padding: 3px 0;
+    border-bottom: 1px dashed #2d4d38;
+  }
+  .stance-row:last-child { border-bottom: none; }
+  @media (min-width: 600px) {
+    .stance-list { display: grid; grid-template-columns: 1fr 1fr; column-gap: 24px; }
+  }
+  .stance-club {
+    font-size: 12px;
+    font-weight: 700;
+    color: #e8e0c8;
+    line-height: 1.2;
+  }
+  .stance-club small {
+    display: block;
+    font-size: 10px;
+    font-weight: 400;
+    color: #7a8a7e;
+  }
+  .stance-n {
+    font-size: 15px;
+    font-weight: 800;
+    color: #c9a961;
+    white-space: nowrap;
+  }
+  .stance-n small {
+    font-size: 9px;
+    font-weight: 700;
+    color: #7a8a7e;
+    margin-right: 1px;
+  }
+  .stance-viz { display: block; width: 100%; aspect-ratio: 108 / 31; }
+  .stance-key {
+    font-size: 10px;
+    color: #7a8a7e;
+    text-align: center;
+    margin-top: 6px;
+  }
+
   .rough-card {
     background: #142b1d;
     border: 1px solid #2d4d38;
@@ -921,6 +981,24 @@
       <div class="tell-icon">4</div>
       <div class="tell-body"><b>Close it</b> Club in the bag, shot over. No swing fixes mid-round.</div>
     </div>
+  </div>
+
+  <!-- STANCE: steps out from feet-together, per club.
+       Edit the numbers in data-r (right foot) and data-l (left foot);
+       the picture redraws itself from them. -->
+  <div class="stance-card">
+    <div class="rough-title">Stance: steps from feet together</div>
+    <div class="stance-how">Feet together, ball in the middle. Right foot steps away from the target, left foot toward it. <b>Left toe out ~30° every club.</b></div>
+    <div class="stance-list">
+    <div class="stance-row" data-r="1" data-l="2"><span class="stance-club">Wedges<small>PW–58° · chips</small></span></div>
+    <div class="stance-row" data-r="2" data-l="2"><span class="stance-club">Short irons<small>7–9</small></span></div>
+    <div class="stance-row" data-r="2" data-l="1"><span class="stance-club">Long<small>6i · hybrids</small></span></div>
+    <div class="stance-row" data-r="3" data-l="1"><span class="stance-club">3 Wood</span></div>
+    <div class="stance-row" data-r="2" data-l="1"><span class="stance-club">Driver</span></div>
+    <div class="stance-row" data-r="2" data-l="0"><span class="stance-club">Flop · Bunker</span></div>
+    <div class="stance-row" data-r="2" data-l="1"><span class="stance-club">Putter</span></div>
+    </div>
+    <div class="stance-key">Target →  ·  dashed = feet together  ·  tick = middle of stance</div>
   </div>
 
   <div class="yard-note">
@@ -1539,6 +1617,33 @@
 </div>
 
 <script>
+  // Stance pictures: top-down, target to the right, golfer above the ball.
+  // Built from each row's data-r / data-l step counts.
+  (function () {
+    var STEP = 14, C = 60, Y = 11;
+    var FOOT = 'M0,-8C3.5,-8 4,-3 4.5,2C5,7 2.5,9 0,9C-2.5,9 -5,7 -4.5,2C-4,-3 -3.5,-8 0,-8Z';
+    function foot(x, deg, ghost) {
+      return '<path d="' + FOOT + '" transform="translate(' + x + ',' + Y + ') rotate(' + deg + ')" ' +
+        (ghost ? 'fill="none" stroke="#4a6b55" stroke-width="1" stroke-dasharray="2,1.5"'
+               : 'fill="#e8e0c8"') + '/>';
+    }
+    document.querySelectorAll('.stance-row').forEach(function (row) {
+      var r = +row.dataset.r, l = +row.dataset.l;
+      var tx = C - 5.5 - STEP * r, lx = C + 5.5 + STEP * l, mid = (tx + lx) / 2;
+      var s = '';
+      if (r) s += foot(C - 5.5, 0, true);
+      if (l) s += foot(C + 5.5, 0, true);
+      for (var k = 1; k < r; k++) s += '<circle cx="' + (C - 5.5 - STEP * k) + '" cy="' + Y + '" r="1.3" fill="#4a6b55"/>';
+      for (k = 1; k < l; k++) s += '<circle cx="' + (C + 5.5 + STEP * k) + '" cy="' + Y + '" r="1.3" fill="#4a6b55"/>';
+      s += foot(tx, 12, false) + foot(lx, -30, false);
+      s += '<line x1="' + mid + '" y1="22" x2="' + mid + '" y2="30" stroke="#7a8a7e" stroke-width="1.2"/>';
+      s += '<circle cx="' + C + '" cy="26" r="3" fill="#c9a961"/>';
+      row.insertAdjacentHTML('beforeend',
+        '<span class="stance-n"><small>R</small>' + r + ' <small>L</small>' + l + '</span>' +
+        '<svg class="stance-viz" viewBox="0 0 108 31" aria-hidden="true">' + s + '</svg>');
+    });
+  })();
+
   document.querySelectorAll('.tab').forEach(tab => {
     tab.addEventListener('click', () => {
       const target = tab.dataset.panel;

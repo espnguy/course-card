@@ -39,7 +39,11 @@ node tools/update-test.js  # offline + auto-update flow, service worker on
 ```
 
 `check.js` needs the local server on port 8125 (below); `update-test.js`
-runs its own.
+runs its own. After an intentional visual change, run `check.js` once with
+`UPDATE_GOLDEN=1` set to refresh `shots/golden/`, then look at the new images.
+
+The Routine tab's stance chart draws its feet pictures from the numbers in
+each row: `data-r` (right-foot steps) and `data-l` (left-foot steps).
 
 ## Testing locally
 
