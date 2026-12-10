@@ -641,14 +641,16 @@
   .stance-how b { color: #c9a961; }
   .stance-row {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) 44px 136px;
+    grid-template-columns: minmax(88px, 150px) 44px 136px;
     gap: 8px;
     align-items: center;
     padding: 3px 0;
     border-bottom: 1px dashed #2d4d38;
   }
   .stance-row:last-child { border-bottom: none; }
-  @media (min-width: 600px) {
+  /* Two columns only when the card itself has room for both. */
+  .stance-card { container-type: inline-size; }
+  @container (min-width: 620px) {
     .stance-list { display: grid; grid-template-columns: 1fr 1fr; column-gap: 24px; }
   }
   .stance-club {
